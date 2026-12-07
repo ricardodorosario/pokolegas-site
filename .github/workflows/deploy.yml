@@ -1,0 +1,48 @@
+name: Deploy Pokolegas Site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Instalar dependências
+        run: npm install --no-package-lock
+
+      - name: Gerar Build de Produção
+        run: npm run build
+
+      - name: Deploy via SSH (SCP)
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ vars.REMOTE_HOST }}
+          username: ${{ vars.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          source: "dist/*"
+          target: /home/pokolegas
+          strip_components: 1
+          overwrite: true
+
+      - name: Ajustar Permissões no Servidor
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ vars.REMOTE_HOST }}
+          username: ${{ vars.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            chmod -R 755 /home/pokolegas

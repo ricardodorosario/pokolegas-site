@@ -21,7 +21,7 @@
   "eslint.codeActionsOnSave.mode": "all",
   "editor.autoIndent": "full",
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": false
+    "source.fixAll.eslint": "never"
   },
   "editor.tabSize": 2,
   "files.trimTrailingWhitespace": true,
