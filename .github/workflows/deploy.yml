@@ -44,7 +44,7 @@ jobs:
           username: ${{ vars.REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: 22
-          source: "package-lock.json"
+          source: "package.json,package-lock.json"
           target: /home/pokolegas/site
           overwrite: true
 
