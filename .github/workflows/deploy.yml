@@ -20,7 +20,7 @@ jobs:
           node-version: 24
 
       - name: Instalar dependências
-        run: npm install --no-package-lock
+        run: npm install
 
       - name: Gerar Build de Produção
         run: npm run build
@@ -35,6 +35,17 @@ jobs:
           source: "dist/*"
           target: /home/pokolegas/site
           strip_components: 1
+          overwrite: true
+
+      - name: Copiar package-lock.json para o destino
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ vars.REMOTE_HOST }}
+          username: ${{ vars.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          source: "package-lock.json"
+          target: /home/pokolegas/site
           overwrite: true
 
       - name: Ajustar Permissões no Servidor
