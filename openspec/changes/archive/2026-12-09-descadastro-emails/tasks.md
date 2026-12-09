@@ -14,7 +14,7 @@
 ## 3. Integração
 
 - [x] 3.1 Rodar `npm run build` sem erros; verificar que o build conclui
-- [ ] 3.2 Seguir o link de um e-mail real de teste do gerenciador e concluir o descadastro; verificar que a identidade passa a ter opt-out
+- [x] 3.2 Seguir o link de um e-mail real de teste do gerenciador e concluir o descadastro; verificar que a identidade passa a ter opt-out
 
 ## Workflow follow-up
 
