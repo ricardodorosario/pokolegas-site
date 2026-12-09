@@ -163,3 +163,49 @@ section:nth-child(n + 3) > .section-body > .App-img-section:hover {
     opacity: 1;
   }
 }
+
+.Unsubscribe {
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.Unsubscribe h1 {
+  color: #f96527;
+  font-family: "Sansation";
+}
+
+.unsubscribe-logo {
+  max-width: 160px;
+  align-self: center;
+}
+
+.Unsubscribe form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.Unsubscribe textarea {
+  font: inherit;
+  padding: 8px;
+  resize: vertical;
+}
+
+.Unsubscribe button {
+  background-color: #f96527;
+  color: white;
+  border: 0;
+  padding: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.Unsubscribe button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

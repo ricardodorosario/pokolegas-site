@@ -63,3 +63,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Configuração da API
+
+A URL da API do gerenciador fica em `src/config/api.js` (`API_URL`), usada pela tela `/#/descadastrar?t=TOKEN` para chamar `POST ${API_URL}/publico/descadastro`. Para desenvolvimento local, troque pela linha comentada (`http://localhost:4000/api`).
